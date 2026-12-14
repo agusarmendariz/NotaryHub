@@ -4,7 +4,7 @@ import { useState, ChangeEvent, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/client';
 import { EstadoEscritura, CondicionRegistral } from '@/types/escritura';
-import { formatFecha } from '@/lib/helper/date';
+
 
 interface FormState {
   numero_escritura: string;
@@ -28,6 +28,7 @@ export function NuevoTestimonio({ onClose }: NuevoTestimonioProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const supabase = createClient();
+  const hoy = new Date().toLocaleDateString('en-CA');
 
   const [formData, setFormData] = useState<FormState>({
     numero_escritura: '',
@@ -134,7 +135,7 @@ export function NuevoTestimonio({ onClose }: NuevoTestimonioProps) {
               N° Escritura *
             </label>
             <input
-              type="number"
+              type="number" 
               name="numero_escritura"
               value={formData.numero_escritura}
               onChange={handleChange}
@@ -149,9 +150,12 @@ export function NuevoTestimonio({ onClose }: NuevoTestimonioProps) {
               Año *
             </label>
             <input
-              type="number"
+              type="text"
+              inputMode="numeric"
               name="anio"
               value={formData.anio}
+              maxLength={4}
+              pattern="\d{4}"
               onChange={handleChange}
               required
               className="w-full px-3 py-2 border border-border rounded-xl text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -167,6 +171,8 @@ export function NuevoTestimonio({ onClose }: NuevoTestimonioProps) {
               name="fecha_firma"
               value={formData.fecha_firma}
               onChange={handleChange}
+              min="2000-01-01"
+              max={hoy}
               required
               className="w-full px-3 py-2 border border-border rounded-xl text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-sky-500"
             />
@@ -183,6 +189,8 @@ export function NuevoTestimonio({ onClose }: NuevoTestimonioProps) {
                 name="fecha_ingreso_registro"
                 value={formData.fecha_ingreso_registro}
                 onChange={handleChange}
+                min="2000-01-01"
+                max={hoy}
                 required
                 className="w-full px-3 py-2 border border-border rounded-xl text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-sky-500"
               />
