@@ -2,7 +2,7 @@ import { Sidebar } from "@/components/dashboard/Sidebar";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen w-full overflow-x-hidden bg-background">
+    <div className="flex flex-col md:flex-row min-h-screen w-full overflow-x-hidden bg-background">
       {/* Sidebar con ancho fijo en desktop */}
       <Sidebar />
 
