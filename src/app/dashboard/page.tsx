@@ -38,7 +38,7 @@ export default async function DashboardPage({ searchParams }: PageProps) {
 
   // 4. Búsqueda por término (Soporta texto y N° de escritura si es un número)
   if (search.trim()) {
-    const term = search.trim();
+    const term = search.trim().replace(/[,()]/g, ' ');
     const terminoLike = `%${term}%`;
     
     // Si el usuario ingresa un número, incluimos la búsqueda exacta por numero_escritura
@@ -69,7 +69,7 @@ export default async function DashboardPage({ searchParams }: PageProps) {
       <TableToolbar />
       <TestimoniosTable 
         testimonios={escrituras} 
-        estadoActual={estado || 'EN_REGISTRO'} 
+        estadoActual={estado || 'TODOS'} 
       />
     </div>
   );
